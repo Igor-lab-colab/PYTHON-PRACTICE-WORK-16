@@ -1,0 +1,26 @@
+import random
+def maze_game():
+    turns_counter = 0
+    exit_probability = 0.1
+    possible_moves = ['w', 'd', 'a', 's'] 
+
+    print("Начало игры. Повороты: [a]-Налево, [w]-Прямо, [d]-Направо, [s]-Назад")
+    print("Куда идти?")
+
+    while True:
+        user_input = input().lower()
+
+        if user_input not in possible_moves:
+            print("Выбрана неверная кнопка. Попробуйте снова.")
+            print("Куда идти?")
+            continue
+
+        turns_counter += 1
+        if random.random() < exit_probability:
+            print(f"Выход! Ты выиграл. Для того, чтобы найти выход ты {turns_counter} раз повернул.")
+            break
+        else:
+            print("Выхода нет...")
+            print("Куда идти?")
+if __name__ == "__main__":
+    maze_game()
